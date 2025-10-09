@@ -1,10 +1,11 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
@@ -28,17 +29,50 @@
 
             <div class="icons">
                 <img width="50" height="50" src="https://img.icons8.com/ios-filled/50/004AAD/search--v1.png" alt="search--v1"/>
-                <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/004AAD/person-male--v1" alt="person-male--v1"/>
+                <img id="login-icon" width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/004AAD/person-male--v1" alt="person-male--v1"/>
+            <div id="login-popup">
+                <div class="popup-form">
+                    <div class="form-header">
+                        <div class="left-title">
+                            <h1>LOGIN</h1> 
+                        </div>
+                        <div class="close-button">
+                            <button id="close-login">&times;</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-box">
+                            <label for="email">E-MAIL</label>
+                            <input id="email" type="email" name="email" placeholder="Digite seu email" required>
+                        </div>
+
+                        <div class="input-box">
+                            <label for="password">SENHA</label>
+                            <input id="password" type="password" name="password" placeholder="Digite sua senha" required>
+                        </div>
+                    </div>
+
+                    <div class="continue-button">
+                        <button type="submit">ENTRAR</button>
+                    </div>
+
+                    <div class="register-link">
+                        <p>Não tem uma conta? <a href="./Cadastro/indexlogin.html">Cadastre-se</a></p>
+                    </div>
+                </div>
+            </div>
                 <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/004AAD/shopping-cart--v1.png" alt="shopping-cart--v1"/>
             </div>
+              <script src="script.js"></script>
         </section>
     </header>
 
     <div class="home-container">
         <section id="#home">
             <div class="content">
-                <h3>SEMIJOIAS COM SAFIRAS NATURAIS</h3>
-                <p>Semijoias com brilho autêntico e sofisticado, feitas para durar. Compre online com segurança e receba no conforto de sua casa.</p>
+                <h3>JOIAS COM SAFIRAS NATURAIS</h3>
+                <p>Joias com brilho autêntico e sofisticado, feitas para durar. Compre online com segurança e receba no conforto de sua casa.</p>
                 <p>Azul que encanta, beleza que permanece.</p>
                 <a href="#" class="button">Adquira a sua agora</a>
             </div>
@@ -64,7 +98,60 @@ que combinam sofisticação e modernidade.</p>
             </div>
         </div>
     </section>
+    
+    <section class="menu" id="menu">
+      <h2  class="title">Nossas <span>Joias</span></h2>
+      <div class="box-container">
+        <div class="box">
+          <img src="./img/dokes.jpg" alt="item-1"
+          <h3>Sargento Dokes</h3>
+          <div class ="price">R$ 69,00 <span>R$ 20,90</span></div>
+          <a href="#" class="btn">Adicionar ao carrinho</a>
+        </div>
+        <div class="box">
+          <img src="./img/dokes.jpg" alt="item-1"
+          <h3>Sargento Dokes</h3>
+          <div class ="price">R$ 69,00 <span>R$ 20,90</span></div>
+          <a href="#" class="btn">Adicionar ao carrinho</a>
+        </div>
+        <div class="box">
+          <img src="./img/dokes.jpg" alt="item-1"
+          <h3>Sargento Dokes</h3>
+          <div class ="price">R$ 69,00 <span>R$ 20,90</span></div>
+          <a href="#" class="btn">Adicionar ao carrinho</a>
+        </div>
+        <div class="box">
+          <img src="./img/dokes.jpg" alt="item-1"
+          <h3>Sargento Dokes</h3>
+          <div class ="price">R$ 69,00 <span>R$ 20,90</span></div>
+          <a href="#" class="btn">Adicionar ao carrinho</a>
+        </div>
+        <div class="box">
+          <img src="./img/dokes.jpg" alt="item-1"
+          <h3>Sargento Dokes</h3>
+          <div class ="price">R$ 69,00 <span>R$ 20,90</span></div>
+          <a href="#" class="btn">Adicionar ao carrinho</a>
+        </div>
+        <div class="box">
+          <img src="./img/dokes.jpg" alt="item-1"
+          <h3>Sargento Dokes</h3>
+          <div class ="price">R$ 69,00 <span>R$ 20,90</span></div>
+          <a href="#" class="btn">Adicionar ao carrinho</a>
+        </div>
+      </div>
+    </section>
 
+    <section class="review" id="review">
+      <h2>Nossos <span></span>Clientes</h2>
+
+      <div class="box-container">
+        <div class="box">
+          <img src="./img/dokes.jpg">
+          <p>dokes aprova</p>
+          <img src="./img/dokes.jpg" alt="foto-cliente">
+        </div>
+      </div>
+    </section>
 </body>
 
 </html>

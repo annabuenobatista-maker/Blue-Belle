@@ -1,5 +1,5 @@
 :root {
-    --main-color: #004AAD;
+    --main-color: #214e88;
     --second-color: #13131a;
     --third-color: #fff;
     font-size: 80.5%;
@@ -72,7 +72,7 @@ body {
     display: flex;
     gap: 1rem;
 }
-
+/*Icones do canto*/
 .icons img {
     width: 22px;
     height: 22px;
@@ -287,3 +287,204 @@ body {
         margin-bottom: 1.5rem;
     }
 }
+#login-popup {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 420px;
+  height: 100vh;
+  background: white;
+  border-radius: 0 0 0 10px;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.12);
+  opacity: 0;
+  transform: translateX(100px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(.4,0,.2,1), transform 0.4s cubic-bezier(.4,0,.2,1);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+#login-popup.active {
+  opacity: 1;
+  transform: translateX(0px) scale(1);
+  pointer-events: auto;
+}
+
+.popup-form {
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.popup-form .form-header {
+  margin-bottom: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.popup-form .form-header .left-title h1 {
+  font-size: 1.8rem;
+  color: var(--main-color);
+  margin: 0;
+}
+
+.popup-form .form-header .left-title h1::after {
+  content: '';
+  display: block;
+  width: 5rem;
+  height: 0.3rem;
+  background-color: var(--main-color);
+  margin: 0.5rem 0;
+  border-radius: 10px;
+}
+
+.popup-form .close-button button {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--main-color);
+  padding: 0.5rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.3s;
+}
+
+.popup-form .close-button button:hover {
+  background-color: #f0f0f0;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+}
+
+.input-box {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+.input-box input {
+  margin: 0.5rem 0;
+  padding: 0.9rem 1.3rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.input-box input:hover {
+  background-color: #f9f9f9;
+}
+
+.input-box input:focus-visible {
+  outline: 2px solid var(--main-color);
+}
+
+.input-box label {
+  font-size: 0.90rem;
+  font-weight: 555;
+  color: var(--main-color);
+}
+
+.continue-button {
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: 1rem;
+}
+
+.continue-button button {
+  width: 100%;
+  border: none;
+  background-color: var(--main-color);
+  padding: 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--third-color);
+  transition: all 0.3s ease;
+}
+
+.continue-button button:hover {
+  background-color: #6278f8;
+  transform: translateY(-2px);
+}
+
+.register-link {
+  text-align: center;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.register-link a {
+  color: var(--main-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+.menu .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 1.5rem;
+}
+
+.menu .box-container .box{
+    text-align: center;
+    border: var(--border);
+    padding: 5rem;
+}
+
+
+
+
+.menu .box-container .box img{
+    heigth: 10rem;
+}
+
+.menu .box-container .box h3{
+    color: #000000;
+    font-size: 3rem;
+    padding: 1rem 0;
+}
+
+.menu .box-container .box .price{
+    color: #000000;
+    font-size: 2.5rem;
+    padding: 0.5rem 0;
+
+}
+
+.menu .box-container .box .price span{
+    font-size: 1.5rem;
+    text-decoration: line-through;
+    font-weight: lighter;
+}
+
+.menu .box-container .box:hover {
+  background-color: #fff;
+}
+
+.menu .box-container .box:hover>* {
+  color: var(--black);
+}
+
+
+
+
