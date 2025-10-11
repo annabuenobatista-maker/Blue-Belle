@@ -439,7 +439,7 @@ body {
   text-decoration: underline;
 }
 
-.menu .box-container{
+.box-container{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
     gap: 1.5rem;
@@ -447,28 +447,25 @@ body {
 
 .menu .box-container .box{
     text-align: center;
-    border: var(--border);
-    padding: 5rem;
+    padding: 2rem;
 }
 
 
-
-
 .menu .box-container .box img{
-    heigth: 10rem;
+    max-height: 200px;
+    width: auto;  
 }
 
 .menu .box-container .box h3{
     color: #000000;
-    font-size: 3rem;
+    font-size: 1.5rem;
     padding: 1rem 0;
 }
 
 .menu .box-container .box .price{
     color: #000000;
     font-size: 2.5rem;
-    padding: 0.5rem 0;
-
+    padding: 0.5rem 0;  
 }
 
 .menu .box-container .box .price span{
@@ -478,12 +475,57 @@ body {
 }
 
 .menu .box-container .box:hover {
-  background-color: #fff;
+  background-color: #ffffff; 
 }
 
 .menu .box-container .box:hover>* {
-  color: var(--black);
+  color: #000000;
 }
+
+.menu .box-container .box .produto{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+.menu .box-container .box .btn {
+    color: #000000;
+    background-color: #214e88;
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    display: inline-block;
+    transition: all 0.3s;
+    margin: 0 auto; 
+}
+
+.review-title{
+    text-align: center;
+    font-size: 2rem;
+}
+
+.review .box-container .box { 
+    border: var(--main-color);
+    text-align: center;
+    padding: 3rem 2rem;
+}
+.review .box-container .box p{
+    font-size: 1.5rem;
+    color: #000000;
+    padding: 2rem 0;
+    line-height: 1.8;
+}
+.review .box-container .box .user{
+    height: 7rem;
+    width: 7rem;
+    border-radius: 50%;
+
+}
+
 
 
 
