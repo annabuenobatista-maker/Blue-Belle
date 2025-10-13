@@ -527,110 +527,70 @@ body {
 
 }
 
-.carousel-container {
+* {box-sizing: border-box;}
+
+.slideshow-container {
+  max-width: 1000px;
   position: relative;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
-  overflow: hidden;
+  margin: auto;
 }
 
-.carousel {
-  overflow: hidden;
-  position: relative;
-  width: 100%;
+.mySlides {
+  display: none;
+}
+
+.slide-row {
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
-.carousel-track {
-  display: flex;
-  transition: transform 0.5s ease;
-  width: 200%; /* Show 2 "pages" worth of items (8 total) but only 4 visible at once */
-}
-
-.carousel-item {
-  min-width: 12.5%; /* Each item takes 12.5% of the full track width (1/8 of 100%) */
-  padding: 10px;
-  box-sizing: border-box;
-}
-
-.carousel-item img {
-  width: 100%;
-  height: 250px;
+.slide-row img {
+  width: 25%;
   object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease;
 }
 
-.carousel-item img:hover {
-  transform: scale(1.05);
-}
-
-.btn-prev, .btn-next {
+.prev, .next {
+  cursor: pointer;
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  background: var(--main-color);
+  padding: 16px;
   color: white;
-  border: none;
-  width: 40px;
-  height: 40px;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s;
   border-radius: 50%;
+  background-color: black; /* fundo preto */
+  user-select: none;
+}
+
+.next {
+  right: 0;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+.dot {
   cursor: pointer;
-  font-size: 1.2rem;
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: background 0.3s;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
 }
 
-.btn-prev:hover, .btn-next:hover {
-  background: #6278f8;
+.active, .dot:hover {
+  background-color: #717171;
 }
 
-.btn-prev {
-  left: 10px;
+.fade {
+  animation: fade 1.5s;
 }
 
-.btn-next {
-  right: 10px;
-}
-
-@media (max-width: 768px) {
-  .carousel-item {
-    min-width: 25%; /* Show 4 items at a time on tablets */
-  }
-  
-  .carousel-item img {
-    height: 180px;
-  }
-}
-
-@media (max-width: 480px) {
-  .carousel-item {
-    min-width: 50%; /* Show 2 items at a time on mobile */
-  }
-  
-  .carousel-item img {
-    height: 200px;
-  }
-  
-  .btn-prev, .btn-next {
-    width: 30px;
-    height: 30px;
-    font-size: 1rem;
-  }
-  
-  .btn-prev {
-    left: 5px;
-  }
-  
-  .btn-next {
-    right: 5px;
-  }
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
 }

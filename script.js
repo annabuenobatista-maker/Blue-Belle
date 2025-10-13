@@ -18,70 +18,42 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Wait for DOM to be loaded before initializing carousel
-document.addEventListener('DOMContentLoaded', () => {
-  // Carousel functionality
-  let currentIndex = 0;
-  const track = document.querySelector('.carousel-track');
-  const items = document.querySelectorAll('.carousel-item'); // Get all items
-  const itemsPerPage = 4; // Show 4 items per page
-  const prevBtn = document.querySelector('.btn-prev');
-  const nextBtn = document.querySelector('.btn-next');
+document.addEventListener('DOMContentLoaded', function () {
+  let slideIndex = 1;
+  const slides = document.getElementsByClassName("mySlides");
+  const dots = document.querySelectorAll(".dot");
+  const prev = document.querySelector(".prev");
+  const next = document.querySelector(".next");
 
-  function updateCarousel() {
-    // Calculate how much to move based on current index
-    // Each item is 12.5% of the track (for 8 items in 100% view area)
-    // To move 4 items (a full page), we need to move 4 * 12.5% = 50% of the total track
-    const percentPerItem = 100 / items.length;  // 100/8 = 12.5% per item
-    const percentPerPage = percentPerItem * itemsPerPage;  // 12.5 * 4 = 50% per page
-    const movePercent = -(currentIndex * percentPerPage);
-    track.style.transform = `translateX(${movePercent}%)`;
+  function showSlides(n) {
+    if (slides.length === 0) return;
+    if (n > slides.length) slideIndex = 1;
+    if (n < 1) slideIndex = slides.length;
+
+    for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+    for (let i = 0; i < dots.length; i++) dots[i].classList.remove("active");
+
+    slides[slideIndex - 1].style.display = "block";
+    if (dots[slideIndex - 1]) dots[slideIndex - 1].classList.add("active");
   }
 
-  // Next button click
-  nextBtn?.addEventListener('click', () => {
-    const maxIndex = Math.ceil(items.length / itemsPerPage) - 1;
-    if (currentIndex < maxIndex) {
-      currentIndex++;
-      updateCarousel();
-    }
+  function plusSlides(n) {
+    showSlides(slideIndex += n);
+  }
+
+  function currentSlide(n) {
+    showSlides(slideIndex = n);
+  }
+
+  // Botões
+  if (prev) prev.addEventListener("click", () => plusSlides(-1));
+  if (next) next.addEventListener("click", () => plusSlides(1));
+
+  // Pontinhos
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => currentSlide(i + 1));
   });
 
-  // Previous button click
-  prevBtn?.addEventListener('click', () => {
-    if (currentIndex > 0) {
-      currentIndex--;
-      updateCarousel();
-    }
-  });
-
-  // Auto-advance carousel after a delay
-  let autoSlideInterval = setInterval(() => {
-    const maxIndex = Math.ceil(items.length / itemsPerPage) - 1;
-    if (currentIndex < maxIndex) {
-      currentIndex++;
-    } else {
-      currentIndex = 0; // Reset to beginning
-    }
-    updateCarousel();
-  }, 5000); // Change slide every 5 seconds
-
-  // Pause auto-advance when user hovers over carousel
-  const carouselContainer = document.querySelector('.carousel-container');
-  carouselContainer?.addEventListener('mouseenter', () => {
-    clearInterval(autoSlideInterval);
-  });
-
-  // Resume auto-advance when user moves mouse away
-  carouselContainer?.addEventListener('mouseleave', () => {
-    autoSlideInterval = setInterval(() => {
-      const maxIndex = Math.ceil(items.length / itemsPerPage) - 1;
-      if (currentIndex < maxIndex) {
-        currentIndex++;
-      } else {
-        currentIndex = 0; // Reset to beginning
-      }
-      updateCarousel();
-    }, 5000);
-  });
+  // Mostra o primeiro slide ao carregar
+  showSlides(slideIndex);
 });
