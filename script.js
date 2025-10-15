@@ -1,17 +1,61 @@
 const loginIcon = document.getElementById('login-icon');
 const loginPopup = document.getElementById('login-popup');
 const closeLoginButton = document.getElementById('close-login');
+const closeRegisterButton = document.getElementById('close-register');
+const showRegisterLink = document.getElementById('show-register');
+const showLoginLink = document.getElementById('show-login');
+const loginForm = document.getElementById('login-form');
+const registerForm = document.getElementById('register-form');
 
+// Função para mostrar formulário de login
+function showLoginForm() {
+  loginForm.style.display = 'block';
+  registerForm.style.display = 'none';
+}
+
+// Função para mostrar formulário de cadastro
+function showRegisterForm() {
+  loginForm.style.display = 'none';
+  registerForm.style.display = 'block';
+}
+
+// Event listeners para alternar entre formulários
+if (showRegisterLink) {
+  showRegisterLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    showRegisterForm();
+  });
+}
+
+if (showLoginLink) {
+  showLoginLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    showLoginForm();
+  });
+}
+
+// Abrir popup
 loginIcon.addEventListener('click', () => {
   loginPopup.classList.toggle('active');
+  // Sempre mostrar o formulário de login quando abrir o popup
+  showLoginForm();
 });
 
+// Fechar popup - botão de fechar do login
 if (closeLoginButton) {
   closeLoginButton.addEventListener('click', () => {
     loginPopup.classList.remove('active');
   });
 }
 
+// Fechar popup - botão de fechar do cadastro
+if (closeRegisterButton) {
+  closeRegisterButton.addEventListener('click', () => {
+    loginPopup.classList.remove('active');
+  });
+}
+
+// Fechar popup clicando fora
 document.addEventListener('click', (e) => {
   if (!loginPopup.contains(e.target) && e.target !== loginIcon) {
     loginPopup.classList.remove('active');
